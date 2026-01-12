@@ -1,7 +1,5 @@
 package com.roma.config;
 
-import io.github.jhipster.config.JHipsterConstants;
-
 import org.springframework.boot.SpringApplication;
 import org.springframework.core.env.Environment;
 
@@ -15,6 +13,7 @@ import java.util.*;
 public final class DefaultProfileUtil {
 
     private static final String SPRING_PROFILE_DEFAULT = "spring.profiles.default";
+    private static final String SPRING_PROFILE_DEVELOPMENT = "dev";
 
     private DefaultProfileUtil() {
     }
@@ -31,7 +30,7 @@ public final class DefaultProfileUtil {
         * This cannot be set in the <code>application.yml</code> file.
         * See https://github.com/spring-projects/spring-boot/issues/1219
         */
-        defProperties.put(SPRING_PROFILE_DEFAULT, JHipsterConstants.SPRING_PROFILE_DEVELOPMENT);
+        defProperties.put(SPRING_PROFILE_DEFAULT, SPRING_PROFILE_DEVELOPMENT);
         app.setDefaultProperties(defProperties);
     }
 

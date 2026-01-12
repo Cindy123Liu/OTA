@@ -1,9 +1,9 @@
 package com.roma.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import io.swagger.annotations.ApiModel;
+import io.swagger.v3.oas.annotations.media.Schema;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 import java.io.Serializable;
 import java.util.Objects;
@@ -13,7 +13,7 @@ import com.roma.domain.enumeration.DocumenntType;
 /**
  * not an ignored comment
  */
-@ApiModel(description = "not an ignored comment")
+@Schema(description = "not an ignored comment")
 @Entity
 @Table(name = "document")
 public class Document implements Serializable {

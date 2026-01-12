@@ -1,11 +1,11 @@
 package com.roma.web.rest;
 
-import com.codahale.metrics.annotation.Timed;
+
 import com.roma.service.DocumentService;
 import com.roma.web.rest.errors.BadRequestAlertException;
 import com.roma.web.rest.util.HeaderUtil;
 import com.roma.service.dto.DocumentDTO;
-import io.github.jhipster.web.util.ResponseUtil;
+import com.roma.web.rest.util.ResponseUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -42,7 +42,7 @@ public class DocumentResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect
      */
     @PostMapping("/documents")
-    @Timed
+    
     public ResponseEntity<DocumentDTO> createDocument(@RequestBody DocumentDTO documentDTO) throws URISyntaxException {
         log.debug("REST request to save Document : {}", documentDTO);
         if (documentDTO.getId() != null) {
@@ -64,7 +64,7 @@ public class DocumentResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect
      */
     @PutMapping("/documents")
-    @Timed
+    
     public ResponseEntity<DocumentDTO> updateDocument(@RequestBody DocumentDTO documentDTO) throws URISyntaxException {
         log.debug("REST request to update Document : {}", documentDTO);
         if (documentDTO.getId() == null) {
@@ -82,7 +82,7 @@ public class DocumentResource {
      * @return the ResponseEntity with status 200 (OK) and the list of documents in body
      */
     @GetMapping("/documents")
-    @Timed
+    
     public List<DocumentDTO> getAllDocuments() {
         log.debug("REST request to get all Documents");
         return documentService.findAll();
@@ -95,7 +95,7 @@ public class DocumentResource {
      * @return the ResponseEntity with status 200 (OK) and with body the documentDTO, or with status 404 (Not Found)
      */
     @GetMapping("/documents/{id}")
-    @Timed
+    
     public ResponseEntity<DocumentDTO> getDocument(@PathVariable Long id) {
         log.debug("REST request to get Document : {}", id);
         Optional<DocumentDTO> documentDTO = documentService.findOne(id);
@@ -109,7 +109,7 @@ public class DocumentResource {
      * @return the ResponseEntity with status 200 (OK)
      */
     @DeleteMapping("/documents/{id}")
-    @Timed
+    
     public ResponseEntity<Void> deleteDocument(@PathVariable Long id) {
         log.debug("REST request to delete Document : {}", id);
         documentService.delete(id);

@@ -1,11 +1,11 @@
 package com.roma.web.rest;
 
-import com.codahale.metrics.annotation.Timed;
+
 import com.roma.service.FlightTicketService;
 import com.roma.web.rest.errors.BadRequestAlertException;
 import com.roma.web.rest.util.HeaderUtil;
 import com.roma.service.dto.FlightTicketDTO;
-import io.github.jhipster.web.util.ResponseUtil;
+import com.roma.web.rest.util.ResponseUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -42,7 +42,7 @@ public class FlightTicketResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect
      */
     @PostMapping("/flight-tickets")
-    @Timed
+    
     public ResponseEntity<FlightTicketDTO> createFlightTicket(@RequestBody FlightTicketDTO flightTicketDTO) throws URISyntaxException {
         log.debug("REST request to save FlightTicket : {}", flightTicketDTO);
         if (flightTicketDTO.getId() != null) {
@@ -64,7 +64,7 @@ public class FlightTicketResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect
      */
     @PutMapping("/flight-tickets")
-    @Timed
+    
     public ResponseEntity<FlightTicketDTO> updateFlightTicket(@RequestBody FlightTicketDTO flightTicketDTO) throws URISyntaxException {
         log.debug("REST request to update FlightTicket : {}", flightTicketDTO);
         if (flightTicketDTO.getId() == null) {
@@ -82,7 +82,7 @@ public class FlightTicketResource {
      * @return the ResponseEntity with status 200 (OK) and the list of flightTickets in body
      */
     @GetMapping("/flight-tickets")
-    @Timed
+    
     public List<FlightTicketDTO> getAllFlightTickets() {
         log.debug("REST request to get all FlightTickets");
         return flightTicketService.findAll();
@@ -95,7 +95,7 @@ public class FlightTicketResource {
      * @return the ResponseEntity with status 200 (OK) and with body the flightTicketDTO, or with status 404 (Not Found)
      */
     @GetMapping("/flight-tickets/{id}")
-    @Timed
+    
     public ResponseEntity<FlightTicketDTO> getFlightTicket(@PathVariable Long id) {
         log.debug("REST request to get FlightTicket : {}", id);
         Optional<FlightTicketDTO> flightTicketDTO = flightTicketService.findOne(id);
@@ -109,7 +109,7 @@ public class FlightTicketResource {
      * @return the ResponseEntity with status 200 (OK)
      */
     @DeleteMapping("/flight-tickets/{id}")
-    @Timed
+    
     public ResponseEntity<Void> deleteFlightTicket(@PathVariable Long id) {
         log.debug("REST request to delete FlightTicket : {}", id);
         flightTicketService.delete(id);

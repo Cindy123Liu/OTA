@@ -1,11 +1,11 @@
 package com.roma.web.rest;
 
-import com.codahale.metrics.annotation.Timed;
+
 import com.roma.service.PartyRelationService;
 import com.roma.web.rest.errors.BadRequestAlertException;
 import com.roma.web.rest.util.HeaderUtil;
 import com.roma.service.dto.PartyRelationDTO;
-import io.github.jhipster.web.util.ResponseUtil;
+import com.roma.web.rest.util.ResponseUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -42,7 +42,7 @@ public class PartyRelationResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect
      */
     @PostMapping("/party-relations")
-    @Timed
+    
     public ResponseEntity<PartyRelationDTO> createPartyRelation(@RequestBody PartyRelationDTO partyRelationDTO) throws URISyntaxException {
         log.debug("REST request to save PartyRelation : {}", partyRelationDTO);
         if (partyRelationDTO.getId() != null) {
@@ -64,7 +64,7 @@ public class PartyRelationResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect
      */
     @PutMapping("/party-relations")
-    @Timed
+    
     public ResponseEntity<PartyRelationDTO> updatePartyRelation(@RequestBody PartyRelationDTO partyRelationDTO) throws URISyntaxException {
         log.debug("REST request to update PartyRelation : {}", partyRelationDTO);
         if (partyRelationDTO.getId() == null) {
@@ -82,7 +82,7 @@ public class PartyRelationResource {
      * @return the ResponseEntity with status 200 (OK) and the list of partyRelations in body
      */
     @GetMapping("/party-relations")
-    @Timed
+    
     public List<PartyRelationDTO> getAllPartyRelations() {
         log.debug("REST request to get all PartyRelations");
         return partyRelationService.findAll();
@@ -95,7 +95,7 @@ public class PartyRelationResource {
      * @return the ResponseEntity with status 200 (OK) and with body the partyRelationDTO, or with status 404 (Not Found)
      */
     @GetMapping("/party-relations/{id}")
-    @Timed
+    
     public ResponseEntity<PartyRelationDTO> getPartyRelation(@PathVariable Long id) {
         log.debug("REST request to get PartyRelation : {}", id);
         Optional<PartyRelationDTO> partyRelationDTO = partyRelationService.findOne(id);
@@ -109,7 +109,7 @@ public class PartyRelationResource {
      * @return the ResponseEntity with status 200 (OK)
      */
     @DeleteMapping("/party-relations/{id}")
-    @Timed
+    
     public ResponseEntity<Void> deletePartyRelation(@PathVariable Long id) {
         log.debug("REST request to delete PartyRelation : {}", id);
         partyRelationService.delete(id);
