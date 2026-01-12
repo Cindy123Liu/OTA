@@ -1,9 +1,9 @@
 package com.roma.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import io.swagger.annotations.ApiModel;
+import io.swagger.v3.oas.annotations.media.Schema;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -14,7 +14,7 @@ import java.util.Objects;
  * Task entity.
  * @author The JHipster team.
  */
-@ApiModel(description = "Task entity. @author The JHipster team.")
+@Schema(description = "Task entity. @author The JHipster team.")
 @Entity
 @Table(name = "transaction")
 public class Transaction implements Serializable {

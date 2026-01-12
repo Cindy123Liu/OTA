@@ -23,7 +23,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.xnio.OptionMap;
 
-import javax.servlet.*;
+import jakarta.servlet.*;
 import java.util.*;
 
 import static org.assertj.core.api.Assertions.assertThat;

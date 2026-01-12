@@ -1,17 +1,17 @@
 package com.roma.web.rest;
 
-import com.codahale.metrics.annotation.Timed;
+
 import com.roma.service.AcountService;
 import com.roma.web.rest.errors.BadRequestAlertException;
 import com.roma.web.rest.util.HeaderUtil;
 import com.roma.service.dto.AcountDTO;
-import io.github.jhipster.web.util.ResponseUtil;
+import com.roma.web.rest.util.ResponseUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.net.URI;
 import java.net.URISyntaxException;
 
@@ -43,7 +43,7 @@ public class AcountResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect
      */
     @PostMapping("/acounts")
-    @Timed
+    
     public ResponseEntity<AcountDTO> createAcount(@Valid @RequestBody AcountDTO acountDTO) throws URISyntaxException {
         log.debug("REST request to save Acount : {}", acountDTO);
         if (acountDTO.getId() != null) {
@@ -65,7 +65,7 @@ public class AcountResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect
      */
     @PutMapping("/acounts")
-    @Timed
+    
     public ResponseEntity<AcountDTO> updateAcount(@Valid @RequestBody AcountDTO acountDTO) throws URISyntaxException {
         log.debug("REST request to update Acount : {}", acountDTO);
         if (acountDTO.getId() == null) {
@@ -83,7 +83,7 @@ public class AcountResource {
      * @return the ResponseEntity with status 200 (OK) and the list of acounts in body
      */
     @GetMapping("/acounts")
-    @Timed
+    
     public List<AcountDTO> getAllAcounts() {
         log.debug("REST request to get all Acounts");
         return acountService.findAll();
@@ -96,7 +96,7 @@ public class AcountResource {
      * @return the ResponseEntity with status 200 (OK) and with body the acountDTO, or with status 404 (Not Found)
      */
     @GetMapping("/acounts/{id}")
-    @Timed
+    
     public ResponseEntity<AcountDTO> getAcount(@PathVariable Long id) {
         log.debug("REST request to get Acount : {}", id);
         Optional<AcountDTO> acountDTO = acountService.findOne(id);
@@ -110,7 +110,7 @@ public class AcountResource {
      * @return the ResponseEntity with status 200 (OK)
      */
     @DeleteMapping("/acounts/{id}")
-    @Timed
+    
     public ResponseEntity<Void> deleteAcount(@PathVariable Long id) {
         log.debug("REST request to delete Acount : {}", id);
         acountService.delete(id);

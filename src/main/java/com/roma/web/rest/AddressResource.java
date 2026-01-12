@@ -1,11 +1,11 @@
 package com.roma.web.rest;
 
-import com.codahale.metrics.annotation.Timed;
+
 import com.roma.service.AddressService;
 import com.roma.web.rest.errors.BadRequestAlertException;
 import com.roma.web.rest.util.HeaderUtil;
 import com.roma.service.dto.AddressDTO;
-import io.github.jhipster.web.util.ResponseUtil;
+import com.roma.web.rest.util.ResponseUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -42,7 +42,7 @@ public class AddressResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect
      */
     @PostMapping("/addresses")
-    @Timed
+    
     public ResponseEntity<AddressDTO> createAddress(@RequestBody AddressDTO addressDTO) throws URISyntaxException {
         log.debug("REST request to save Address : {}", addressDTO);
         if (addressDTO.getId() != null) {
@@ -64,7 +64,7 @@ public class AddressResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect
      */
     @PutMapping("/addresses")
-    @Timed
+    
     public ResponseEntity<AddressDTO> updateAddress(@RequestBody AddressDTO addressDTO) throws URISyntaxException {
         log.debug("REST request to update Address : {}", addressDTO);
         if (addressDTO.getId() == null) {
@@ -82,7 +82,7 @@ public class AddressResource {
      * @return the ResponseEntity with status 200 (OK) and the list of addresses in body
      */
     @GetMapping("/addresses")
-    @Timed
+    
     public List<AddressDTO> getAllAddresses() {
         log.debug("REST request to get all Addresses");
         return addressService.findAll();
@@ -95,7 +95,7 @@ public class AddressResource {
      * @return the ResponseEntity with status 200 (OK) and with body the addressDTO, or with status 404 (Not Found)
      */
     @GetMapping("/addresses/{id}")
-    @Timed
+    
     public ResponseEntity<AddressDTO> getAddress(@PathVariable Long id) {
         log.debug("REST request to get Address : {}", id);
         Optional<AddressDTO> addressDTO = addressService.findOne(id);
@@ -109,7 +109,7 @@ public class AddressResource {
      * @return the ResponseEntity with status 200 (OK)
      */
     @DeleteMapping("/addresses/{id}")
-    @Timed
+    
     public ResponseEntity<Void> deleteAddress(@PathVariable Long id) {
         log.debug("REST request to delete Address : {}", id);
         addressService.delete(id);

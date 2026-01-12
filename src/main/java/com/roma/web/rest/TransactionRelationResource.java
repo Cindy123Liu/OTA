@@ -1,11 +1,11 @@
 package com.roma.web.rest;
 
-import com.codahale.metrics.annotation.Timed;
+
 import com.roma.service.TransactionRelationService;
 import com.roma.web.rest.errors.BadRequestAlertException;
 import com.roma.web.rest.util.HeaderUtil;
 import com.roma.service.dto.TransactionRelationDTO;
-import io.github.jhipster.web.util.ResponseUtil;
+import com.roma.web.rest.util.ResponseUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -42,7 +42,7 @@ public class TransactionRelationResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect
      */
     @PostMapping("/transaction-relations")
-    @Timed
+    
     public ResponseEntity<TransactionRelationDTO> createTransactionRelation(@RequestBody TransactionRelationDTO transactionRelationDTO) throws URISyntaxException {
         log.debug("REST request to save TransactionRelation : {}", transactionRelationDTO);
         if (transactionRelationDTO.getId() != null) {
@@ -64,7 +64,7 @@ public class TransactionRelationResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect
      */
     @PutMapping("/transaction-relations")
-    @Timed
+    
     public ResponseEntity<TransactionRelationDTO> updateTransactionRelation(@RequestBody TransactionRelationDTO transactionRelationDTO) throws URISyntaxException {
         log.debug("REST request to update TransactionRelation : {}", transactionRelationDTO);
         if (transactionRelationDTO.getId() == null) {
@@ -82,7 +82,7 @@ public class TransactionRelationResource {
      * @return the ResponseEntity with status 200 (OK) and the list of transactionRelations in body
      */
     @GetMapping("/transaction-relations")
-    @Timed
+    
     public List<TransactionRelationDTO> getAllTransactionRelations() {
         log.debug("REST request to get all TransactionRelations");
         return transactionRelationService.findAll();
@@ -95,7 +95,7 @@ public class TransactionRelationResource {
      * @return the ResponseEntity with status 200 (OK) and with body the transactionRelationDTO, or with status 404 (Not Found)
      */
     @GetMapping("/transaction-relations/{id}")
-    @Timed
+    
     public ResponseEntity<TransactionRelationDTO> getTransactionRelation(@PathVariable Long id) {
         log.debug("REST request to get TransactionRelation : {}", id);
         Optional<TransactionRelationDTO> transactionRelationDTO = transactionRelationService.findOne(id);
@@ -109,7 +109,7 @@ public class TransactionRelationResource {
      * @return the ResponseEntity with status 200 (OK)
      */
     @DeleteMapping("/transaction-relations/{id}")
-    @Timed
+    
     public ResponseEntity<Void> deleteTransactionRelation(@PathVariable Long id) {
         log.debug("REST request to delete TransactionRelation : {}", id);
         transactionRelationService.delete(id);

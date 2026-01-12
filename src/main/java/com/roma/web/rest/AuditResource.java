@@ -3,7 +3,7 @@ package com.roma.web.rest;
 import com.roma.service.AuditEventService;
 import com.roma.web.rest.util.PaginationUtil;
 
-import io.github.jhipster.web.util.ResponseUtil;
+import com.roma.web.rest.util.ResponseUtil;
 import org.springframework.boot.actuate.audit.AuditEvent;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

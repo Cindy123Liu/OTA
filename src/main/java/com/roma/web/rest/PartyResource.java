@@ -1,11 +1,11 @@
 package com.roma.web.rest;
 
-import com.codahale.metrics.annotation.Timed;
+
 import com.roma.service.PartyService;
 import com.roma.web.rest.errors.BadRequestAlertException;
 import com.roma.web.rest.util.HeaderUtil;
 import com.roma.service.dto.PartyDTO;
-import io.github.jhipster.web.util.ResponseUtil;
+import com.roma.web.rest.util.ResponseUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -42,7 +42,7 @@ public class PartyResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect
      */
     @PostMapping("/parties")
-    @Timed
+    
     public ResponseEntity<PartyDTO> createParty(@RequestBody PartyDTO partyDTO) throws URISyntaxException {
         log.debug("REST request to save Party : {}", partyDTO);
         if (partyDTO.getId() != null) {
@@ -64,7 +64,7 @@ public class PartyResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect
      */
     @PutMapping("/parties")
-    @Timed
+    
     public ResponseEntity<PartyDTO> updateParty(@RequestBody PartyDTO partyDTO) throws URISyntaxException {
         log.debug("REST request to update Party : {}", partyDTO);
         if (partyDTO.getId() == null) {
@@ -82,7 +82,7 @@ public class PartyResource {
      * @return the ResponseEntity with status 200 (OK) and the list of parties in body
      */
     @GetMapping("/parties")
-    @Timed
+    
     public List<PartyDTO> getAllParties() {
         log.debug("REST request to get all Parties");
         return partyService.findAll();
@@ -95,7 +95,7 @@ public class PartyResource {
      * @return the ResponseEntity with status 200 (OK) and with body the partyDTO, or with status 404 (Not Found)
      */
     @GetMapping("/parties/{id}")
-    @Timed
+    
     public ResponseEntity<PartyDTO> getParty(@PathVariable Long id) {
         log.debug("REST request to get Party : {}", id);
         Optional<PartyDTO> partyDTO = partyService.findOne(id);
@@ -109,7 +109,7 @@ public class PartyResource {
      * @return the ResponseEntity with status 200 (OK)
      */
     @DeleteMapping("/parties/{id}")
-    @Timed
+    
     public ResponseEntity<Void> deleteParty(@PathVariable Long id) {
         log.debug("REST request to delete Party : {}", id);
         partyService.delete(id);
